@@ -1,0 +1,198 @@
+# ── BLUE_SKY CONFIG ─────────────────────────────────────────────
+# All tunable constants live here. Never hardcode these elsewhere.
+
+# Window & Display
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 768
+FPS = 60
+TITLE = "Blue_Sky"
+
+# World
+WORLD_WIDTH = 8000
+WORLD_HEIGHT = 8000
+TILE_SIZE = 16
+GRID_WIDTH = WORLD_WIDTH // TILE_SIZE
+GRID_HEIGHT = WORLD_HEIGHT // TILE_SIZE
+
+# Terrain Generation
+NOISE_SCALE = 0.003
+NOISE_OCTAVES = 6
+ELEVATION_SEED = 42
+MOISTURE_SEED = 99
+
+# Biome thresholds
+BIOME_VOLCANIC_ELEV = 0.75
+BIOME_JUNGLE_MOISTURE = 0.65
+BIOME_FERN_MOISTURE = 0.35
+BIOME_RIVER_ELEV = 0.25
+
+# Biome colors — distinct and readable
+COLOR_FERN_PLAINS    = (154, 185, 80)   # warm yellow-green
+COLOR_JUNGLE         = (30,  90,  30)   # deep rich green
+COLOR_RIVERBANK      = (55,  110, 160)  # clear blue-teal
+COLOR_VOLCANIC       = (90,  45,  30)   # dark charcoal-red
+COLOR_COASTAL        = (195, 175, 120)  # sandy beige
+COLOR_RIVER          = (70,  130, 180)  # flowing blue — distinct from lake
+COLOR_POND           = (80,  160, 190)  # bright teal dots
+
+# Volcanic peak tints
+COLOR_VOLCANIC_PEAK  = (140, 60,  20)   # orange tint at peaks
+COLOR_VOLCANIC_ASH   = (80,  80,  80)   # ash grey slopes
+
+# Camera
+CAMERA_SPEED = 8
+ZOOM_MIN = 0.2
+ZOOM_MAX = 3.0
+ZOOM_STEP = 0.1
+
+# Day/Night
+DAY_LENGTH_SECONDS = 120
+SEASON_LENGTH_DAYS = 20
+
+# Plant Growth
+PLANT_GROWTH_RATE = 0.002
+PLANT_MAX_DENSITY = 1.0
+PLANT_MIN_DENSITY = 0.0
+NUTRIENT_DECAY_RATE = 0.0001
+NUTRIENT_MAX = 1.0
+
+# Reproduction — Protoceratops
+EGG_INCUBATION_DAYS = 3.0
+MATE_SEEK_HEALTH_THRESHOLD = 0.7
+MATE_SEEK_HUNGER_THRESHOLD = 0.6
+MATE_SEEK_AGE_MIN = 2.0
+MATE_SEEK_COOLDOWN_DAYS = 2.0
+MATE_SEEK_COOLDOWN_ELDER = 1.0
+MATE_ELDER_AGE = 10.0
+MATE_DETECTION_RADIUS = 200
+HERD_DETECTION_RADIUS = 600    # increased — herds form across larger distances
+HERD_PULL_STRENGTH = 0.25
+MAX_CLUTCH_SIZE = 3
+
+# Predator settings
+RAPTOR_COUNT = 10
+RAPTOR_VISION_RANGE = 250
+RAPTOR_ATTACK_RANGE = 20
+RAPTOR_FEED_COOLDOWN_DAYS = 0.3
+RAPTOR_KILL_CHANCE = 0.25
+RAPTOR_ATTACK_COOLDOWN_MS = 2000
+RAPTOR_MIN_PREY_TO_HUNT = 12
+RAPTOR_TERRITORY_RADIUS = 1200  # increased — raptors spread across map
+RAPTOR_THIRST_SEEK = 0.25
+RAPTOR_THIRST_STOP = 0.80
+
+# Raptor reproduction
+RAPTOR_BREED_HUNGER_THRESHOLD = 0.7
+RAPTOR_BREED_HEALTH_THRESHOLD = 0.7
+RAPTOR_BREED_AGE_MIN = 2.0
+RAPTOR_BREED_COOLDOWN_DAYS = 5.0
+RAPTOR_BREED_DETECTION_RADIUS = 800
+
+# Wound settings
+BLEED_RATE = 0.0003
+WOUND_RECOVERY_CHANCE = 0.0001
+
+# Mosasaur settings
+MOSASAUR_COUNT = 2
+MOSASAUR_AMBUSH_RANGE = 80
+MOSASAUR_ATTACK_CHANCE = 0.003
+MOSASAUR_KILL_CHANCE = 0.7
+MOSASAUR_ATTACK_COOLDOWN_MS = 3000
+
+# Mosasaur apex
+APEX_MOSASAUR_KILL_THRESHOLD = 12
+APEX_MOSASAUR_AMBUSH_RANGE   = 200
+APEX_MOSASAUR_ATTACK_CHANCE  = 0.008
+APEX_MOSASAUR_KILL_CHANCE    = 0.90
+APEX_MOSASAUR_COOLDOWN_MS    = 1500
+
+# Corpse settings
+CORPSE_NUTRITION = 1.0
+CORPSE_WATER_DECAY_MULT = 3.0
+CORPSE_WATER_SHORE_NUTRIENT = 0.6
+
+# ── APEX SYSTEM ─────────────────────────────────────────────────
+
+# Protoceratops apex
+APEX_PROTO_GENE_THRESHOLD = 1.5
+APEX_PROTO_CHECK_INTERVAL = 5.0
+APEX_PROTO_CHARGE_RANGE = 60
+APEX_PROTO_CHARGE_SPEED = 1.8
+APEX_PROTO_INJURE_CHANCE = 0.5
+APEX_PROTO_KILL_CHANCE = 0.15
+APEX_PROTO_SIZE_MULT = 1.6
+
+# Raptor apex
+APEX_RAPTOR_KILL_THRESHOLD = 8
+APEX_RAPTOR_AGE_LIMIT = 18.0
+APEX_RAPTOR_LIFESPAN_BONUS = 20.0
+APEX_RAPTOR_KILL_LIFESPAN_BONUS = 0.5
+APEX_RAPTOR_SPEED_MULT = 1.3
+APEX_RAPTOR_VISION_MULT = 1.5
+APEX_RAPTOR_KILL_CHANCE_BONUS = 0.2
+APEX_RAPTOR_SIZE_MULT = 1.5
+APEX_RAPTOR_PACK_BONUS = 0.1
+APEX_RAPTOR_PACK_RADIUS = 300
+APEX_RAPTOR_DOUBLE_GENE_BOOST = 0.3
+APEX_RAPTOR_SINGLE_GENE_BOOST = 0.15
+APEX_RAPTOR_OFFSPRING_KILL_HEAD_START = 3
+
+# ── KRONOSAUR ────────────────────────────────────────────────────
+KRONOSAUR_AMBUSH_RANGE       = 300
+KRONOSAUR_SHORE_REACH        = 40
+KRONOSAUR_ATTACK_CHANCE      = 0.012
+KRONOSAUR_KILL_CHANCE        = 0.95
+KRONOSAUR_ATTACK_COOLDOWN_MS = 1000
+KRONOSAUR_PATROL_SPEED       = 30.0
+
+# ── ABOMINATION ──────────────────────────────────────────────────
+ABOMINATION_SPAWN_THRESHOLD   = 180
+ABOMINATION_DORMANT_THRESHOLD = 80
+ABOMINATION_SPEED             = 35.0
+ABOMINATION_HEALTH            = 10.0
+ABOMINATION_REGEN_RATE        = 0.0008
+ABOMINATION_VISION_RANGE      = 500
+ABOMINATION_ATTACK_RANGE      = 40
+ABOMINATION_ATTACK_COOLDOWN   = 1500
+ABOMINATION_PROTO_KILL_CHANCE = 0.85
+ABOMINATION_RAPTOR_KILL_CHANCE = 0.35
+ABOMINATION_APEX_RAPTOR_KILL_CHANCE = 0.15
+ABOMINATION_TRAMPLE_RADIUS    = 3
+ABOMINATION_TRAMPLE_AMOUNT    = 0.4
+
+# ── WATER MICRO-ORGANISMS ────────────────────────────────────────
+MICROBE_SHORE_RADIUS         = 3
+MICROBE_NUTRIENT_BOOST       = 0.003
+MICROBE_UPDATE_INTERVAL      = 120
+
+# ── RIVERS & PONDS ───────────────────────────────────────────────
+RIVER_COUNT                  = 5     # number of rivers to generate
+RIVER_WIDTH                  = 2     # tiles wide
+RIVER_DRIFT                  = 0.3   # how much rivers meander
+POND_COUNT                   = 12    # scattered ponds across map
+POND_MIN_RADIUS              = 4     # grid cells
+POND_MAX_RADIUS              = 12    # grid cells
+POND_MIN_DIST_FROM_LAKE      = 800   # world pixels
+POND_MIN_DIST_FROM_POND      = 400   # world pixels
+WATER_SEARCH_RADIUS          = 200   # grid cells — how far creatures search for water
+
+# ── OVIRAPTOR ────────────────────────────────────────────────────
+OVIRAPTOR_COUNT              = 12
+OVIRAPTOR_VISION_RANGE       = 450    # good egg detection range
+OVIRAPTOR_EGG_SEARCH_RADIUS  = 150    # grid cells to search for eggs
+OVIRAPTOR_SPEED              = 65.0   # fast — needs to escape
+OVIRAPTOR_HUNGER_RATE        = 0.000002  # low baseline drain
+OVIRAPTOR_THIRST_RATE        = 0.000001
+OVIRAPTOR_MAX_AGE            = 15.0
+OVIRAPTOR_EGG_NUTRITION      = 0.9    # hunger restored per egg eaten
+OVIRAPTOR_CORPSE_NUTRITION   = 0.8    # hunger from scavenging
+OVIRAPTOR_HERD_FLEE_RANGE    = 60    # protos chase oviraptor within this range
+OVIRAPTOR_BREED_HUNGER       = 0.7
+OVIRAPTOR_BREED_COOLDOWN     = 4.0
+OVIRAPTOR_BREED_DETECTION    = 300
+OVIRAPTOR_KILL_THRESHOLD     = 0      # not a hunter — never kills live prey
+OVIRAPTOR_THIRST_SEEK        = 0.5
+OVIRAPTOR_THIRST_STOP        = 0.90
+
+# Weather
+WEATHER_LIGHTNING_CHANCE = 0.002   # per frame during storm
